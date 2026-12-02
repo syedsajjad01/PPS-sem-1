@@ -1,32 +1,21 @@
 #include<stdio.h>
-#include<math.h>
-void main()
+void swap(int*x,int*y)
 {
-    int n,i,m=1,f,j,sign=1;
-    float xdeg,s=0,xrad,p;
-    printf("enter no.of steps");
-    scanf("%d",&n);
-    printf("enter angle value");
-    scanf("%f",&xdeg);
-    xrad=xdeg*3.14/180;
+    int temp;
+    temp=*x;
+    *x=*y;
+    *y=temp;
 
-    for(i=1;i<=n;i++)
-    {
-        f=1;
-         for(i=1;i<=m;i++)
-            f=f*i;
-         p=(sign)*pow(xrad,m);
-
-         s=s+(p/f);
-
-         sign=(-1)*sign;
-         m=m+2;
-    }
-
-     printf("value=%f",s);
 }
+int main()
 
+{
 
-
-
+    int a,b;
+    printf("enter a and b values:");
+    scanf("%d %d" ,&a,&b);
+    printf("before swap,a=%d and b=%\n",a,b);
+    swap(&a,&b);
+    printf("after swap,a=%d and b=%d\n",a,b);
+    return 0;
 }
